@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEN Qin — Strategy &amp; Digital Transformation</title>
+<meta name="description" content="CEN Qin — MSc Marketing at HKU, ex-Deloitte consulting intern. Strategy, digital transformation and quantitative research portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f6fb;
+    --card:#ffffff;
+    --navy:#101d2e;
+    --navy-2:#1a3048;
+    --ink:#101b27;
+    --body:#41505f;
+    --muted:#7a8896;
+    --line:#e5ebf3;
+    --blue:#2f6bff;
+    --mint:#25c39a;
+    --amber:#f0a02a;
+    --violet:#7c5cff;
+    --r-lg:24px;
+    --r-md:18px;
+    --shadow:0 1px 2px rgba(16,27,39,.04), 0 14px 34px -18px rgba(16,27,39,.22);
+    --shadow-hover:0 2px 4px rgba(16,27,39,.05), 0 22px 44px -20px rgba(16,27,39,.28);
+    --sans:"Inter","PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",Arial,sans-serif;
+    --display:"Space Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+    --mono:"JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:24px}
+  body{
+    background:var(--bg);color:var(--body);
+    font-family:var(--sans);
+    font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(700px 420px at 78% -8%, rgba(47,107,255,.10), transparent 62%),
+      radial-gradient(520px 380px at 4% 8%, rgba(37,195,154,.09), transparent 60%);
+  }
+  .mono{font-family:var(--mono);font-variant-ligatures:none}
+  h1,h2,h3,h4{font-family:var(--display);color:var(--ink);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  a{color:inherit}
+
+  /* ---------- language switching ---------- */
+  html:not([lang="zh"]) .t-zh{display:none}
+  html[lang="zh"] .t-en{display:none}
+  html[lang="zh"] body{line-height:1.78}
+  html[lang="zh"] h1,html[lang="zh"] h2,html[lang="zh"] h3,html[lang="zh"] h4{letter-spacing:0;line-height:1.35}
+  html[lang="zh"] .side-name{letter-spacing:0}
+
+  .lang-switch{
+    display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:3px;box-shadow:0 1px 2px rgba(16,27,39,.04);
+  }
+  .lang-switch button{
+    appearance:none;border:0;background:transparent;cursor:pointer;font-family:var(--sans);
+    font-size:11.5px;font-weight:600;color:var(--muted);padding:5px 11px;border-radius:999px;
+    letter-spacing:.04em;transition:background .18s,color .18s;
+  }
+  .lang-switch button:hover{color:var(--ink)}
+  .lang-switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+
+  .shell{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:292px minmax(0,1fr);
+    gap:0;max-width:1360px;margin:0 auto;padding:18px;
+  }
+
+  /* ---------------- sidebar ---------------- */
+  .sidewrap{position:sticky;top:18px;height:calc(100vh - 36px)}
+  aside{
+    height:100%;display:flex;flex-direction:column;
+    background:linear-gradient(165deg,var(--navy) 0%,var(--navy-2) 100%);
+    border-radius:26px;padding:26px 22px;color:#cfdcea;
+    box-shadow:0 18px 40px -22px rgba(11,26,44,.55);
+    overflow-y:auto;position:relative;
+  }
+  aside::after{
+    content:"";position:absolute;top:-80px;right:-70px;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle,rgba(47,107,255,.38),transparent 68%);pointer-events:none;
+  }
+  .avatar{
+    width:70px;height:70px;border-radius:22px;padding:2px;
+    background:linear-gradient(140deg,#3d7bff,#25c39a);position:relative;z-index:1;
+    box-shadow:0 10px 22px -10px rgba(47,107,255,.9);
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;border-radius:20px;display:block;background:#e9eef5}
+  .side-name{font-size:23px;color:#fff;margin-top:16px;letter-spacing:-.02em;position:relative;z-index:1}
+  .side-role{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:#7f9ab4;margin-top:7px;line-height:1.7}
+  html[lang="zh"] .side-role{letter-spacing:.04em;font-size:12px}
+  .status{
+    display:inline-flex;align-items:center;gap:7px;margin-top:16px;align-self:flex-start;
+    font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+    color:#7ff0cd;background:rgba(37,195,154,.13);border:1px solid rgba(37,195,154,.28);
+    padding:6px 11px;border-radius:999px;
+  }
+  html[lang="zh"] .status{letter-spacing:.02em;font-size:11px}
+  .status i{width:6px;height:6px;border-radius:50%;background:#25c39a;box-shadow:0 0 0 3px rgba(37,195,154,.18)}
+
+  .side-block{border-top:1px solid rgba(255,255,255,.09);margin-top:20px;padding-top:16px}
+  .side-label{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#6d89a4;margin-bottom:10px}
+  html[lang="zh"] .side-label{letter-spacing:.14em;font-size:10px}
+  .contact-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0;color:#c6d5e3}
+  .contact-row span:first-child{color:#7b95ad}
+  .contact-row a{text-decoration:none;color:#eaf2f9}
+  .contact-row a:hover{color:#8fb8ff}
+
+  nav{margin-top:14px;display:flex;flex-direction:column;gap:2px}
+  nav a{
+    display:flex;align-items:center;gap:10px;text-decoration:none;color:#a9bdcf;
+    font-size:12.5px;padding:7px 11px;border-radius:11px;transition:background .18s,color .18s;
+  }
+  nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+  nav a .n{font-family:var(--mono);font-size:10px;color:#5f7d99}
+  nav a:hover .n{color:#8fb8ff}
+
+  .langs{display:grid;gap:9px}
+  .lang-row{font-size:11.5px;color:#c6d5e3}
+  .lang-row .top{display:flex;justify-content:space-between;margin-bottom:5px}
+  .lang-row .top em{font-style:normal;color:#6d89a4;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+  html[lang="zh"] .lang-row .top em{letter-spacing:0;font-size:10.5px;text-transform:none}
+  .segs{display:flex;gap:3px}
+  .segs b{height:4px;flex:1;border-radius:99px;background:rgba(255,255,255,.12)}
+  .segs b.on{background:linear-gradient(90deg,#3d7bff,#25c39a)}
+
+  .side-foot{margin-top:auto;padding-top:20px}
+  .side-btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    background:linear-gradient(120deg,#3d7bff,#25c39a);color:#fff;font-weight:600;font-size:12.5px;
+    padding:11px 14px;border-radius:12px;letter-spacing:.01em;
+    transition:transform .18s, box-shadow .18s;box-shadow:0 10px 22px -12px rgba(47,107,255,.9);
+  }
+  .side-btn:hover{transform:translateY(-1px);box-shadow:0 14px 26px -12px rgba(47,107,255,.95)}
+
+  /* ---------------- main ---------------- */
+  main{padding:6px 0 40px 30px;min-width:0}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+  .crumb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  html[lang="zh"] .crumb{letter-spacing:.06em}
+  .crumb b{color:var(--ink);font-weight:600}
+  .top-actions{display:flex;align-items:center;gap:8px}
+  .ghost{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:12px;font-weight:500;
+    color:var(--ink);background:#fff;border:1px solid var(--line);padding:9px 15px;border-radius:999px;
+    box-shadow:0 1px 2px rgba(16,27,39,.04);transition:transform .18s,border-color .18s;
+  }
+  .ghost:hover{transform:translateY(-1px);border-color:#c7d6ea}
+  .dot-live{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(37,195,154,.16)}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;border-radius:var(--r-lg);padding:40px 42px 38px;
+    background:
+      radial-gradient(120% 150% at 0% 0%, #eaf1ff 0%, rgba(255,255,255,0) 55%),
+      radial-gradient(90% 120% at 100% 0%, #e9fbf5 0%, rgba(255,255,255,0) 50%),
+      #fff;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:#4a5d72;background:rgba(47,107,255,.08);
+    border:1px solid rgba(47,107,255,.16);padding:6px 12px;border-radius:999px;font-weight:500;
+  }
+  html[lang="zh"] .eyebrow{letter-spacing:.05em;font-size:11px}
+  .hero h1{font-size:clamp(30px,3.5vw,43px);margin:20px 0 0;max-width:20ch;line-height:1.14}
+  html[lang="zh"] .hero h1{font-size:clamp(24px,2.85vw,36px);max-width:none;line-height:1.32;letter-spacing:0;text-wrap:balance}
+  html[lang="zh"] .hero h1 em{white-space:nowrap}
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(96deg,var(--blue) 10%,var(--violet) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lede{margin-top:16px;max-width:62ch;font-size:14.5px;line-height:1.72;color:var(--body)}
+  .hero p.lede b{color:var(--ink);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+  .chip{
+    font-size:11.5px;padding:6px 12px;border-radius:999px;background:#f2f6fc;
+    border:1px solid #e2eaf5;color:#3d4f63;
+  }
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:18px 18px 16px;box-shadow:0 1px 2px rgba(16,27,39,.03);
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .stat:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d7e3f2}
+  .stat .v{font-family:var(--mono);font-size:26px;font-weight:500;letter-spacing:-.04em;color:var(--ink);line-height:1.1}
+  .stat .v em{font-style:normal;color:var(--blue);font-size:15px;letter-spacing:0}
+  .stat .k{font-size:10.5px;line-height:1.5;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+
+  /* section */
+  .sec{margin-top:40px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .sec-head .num{font-family:var(--mono);font-size:10.5px;color:var(--blue);background:rgba(47,107,255,.09);padding:2px 7px;border-radius:6px}
+  .sec-head h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#2c3d4f}
+  html[lang="zh"] .sec-head h2{letter-spacing:.1em;font-size:13px}
+  .sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .sec-head .count{font-size:10.5px;color:var(--muted);letter-spacing:.08em}
+
+  /* about */
+  .about{
+    display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:22px;box-shadow:0 1px 2px rgba(16,27,39,.03);
+  }
+  .about-photo{
+    padding:9px;border-radius:24px;align-self:start;
+    background:linear-gradient(150deg,#e9f0ff,#e6faf3);border:1px solid #e2ecf7;
+  }
+  .about-photo img{width:100%;display:block;border-radius:17px;aspect-ratio:4/5;object-fit:cover;background:#f2f5f9}
+  .about-body{display:flex;flex-direction:column;justify-content:center}
+  .about-p{font-size:13.6px;line-height:1.75;margin-bottom:11px}
+  .about-p b{color:var(--ink);font-weight:600}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:8px;padding-top:16px;border-top:1px dashed #e4ecf5}
+  .fk{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  html[lang="zh"] .fk{letter-spacing:.1em;font-size:10px}
+  .fv{font-size:12.5px;color:var(--ink);margin-top:3px;font-weight:500}
+
+  /* experience */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:24px 26px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,27,39,.03);
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#d7e3f2}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+  .org{display:flex;gap:14px;align-items:flex-start}
+  .logo{
+    flex:none;display:flex;align-items:center;justify-content:center;
+    height:46px;min-width:46px;padding:0 13px;border-radius:14px;
+    background:#fff;border:1px solid #e8eff8;box-shadow:0 1px 2px rgba(16,27,39,.03);
+  }
+  .logo img{max-width:104px;max-height:22px;width:auto;height:auto;display:block}
+  .logo.letter{
+    width:46px;padding:0;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.02em;
+    color:#2f5b8f;background:#f2f7fe;border-color:#e3edfa;
+  }
+  .card h3{font-size:16.5px;font-weight:600}
+  .card .sub{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+  .when{
+    font-family:var(--mono);font-size:10.5px;color:var(--muted);
+    white-space:nowrap;background:#f6f9fd;border:1px solid var(--line);padding:4px 9px;border-radius:8px;
+  }
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px}
+  .pill{font-size:10.5px;font-weight:500;padding:4px 10px;border-radius:8px;background:rgba(47,107,255,.07);color:#2b57c7;letter-spacing:.01em}
+  .bullets{list-style:none;display:grid;gap:7px}
+  .bullets li{position:relative;padding-left:15px;font-size:12.8px;line-height:1.68}
+  .bullets li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:2px;background:#c3d2e4}
+  .bullets li b{color:var(--ink);font-weight:600}
+
+  .proj{margin-top:16px;padding:14px 16px;border-radius:14px;background:#f8fafd;border:1px solid #edf2f8}
+  .proj + .proj{margin-top:10px}
+  .proj .p-name{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:#3f5570;margin-bottom:9px;display:flex;justify-content:space-between;gap:10px}
+  html[lang="zh"] .proj .p-name{letter-spacing:.04em;font-size:11px}
+  .proj .p-name span{font-family:var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);font-weight:400;font-size:10px}
+
+  /* competitions */
+  .comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .comp{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+    padding:20px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,27,39,.03);
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+  }
+  .comp:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:#d7e3f2}
+  .award{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+    font-size:10px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;
+  }
+  html[lang="zh"] .award{letter-spacing:.02em;font-size:11px}
+  .award.gold{background:rgba(240,160,42,.13);color:#9a6510;border:1px solid rgba(240,160,42,.3)}
+  .award.mint{background:rgba(37,195,154,.13);color:#0c7d5f;border:1px solid rgba(37,195,154,.3)}
+  .comp h3{font-size:14.5px;margin-top:12px;line-height:1.32}
+  .comp .meta{font-size:10.5px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+  .comp .bullets{margin-top:12px}
+  .comp .bullets li{font-size:12px;line-height:1.6;padding-left:13px}
+  .comp .bullets li::before{top:7px;width:4px;height:4px}
+
+  /* activities */
+  .act-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .act-grid .card-top{flex-wrap:wrap;row-gap:2px}
+  .act-grid .org{flex:1 1 100%}
+  .act-grid .when{margin-top:9px}
+  .kpis{display:flex;gap:18px;margin-top:14px;padding-top:13px;border-top:1px dashed #e2eaf4;flex-wrap:wrap}
+  .kpi .kv{font-family:var(--mono);font-size:15px;color:var(--ink);letter-spacing:-.02em}
+  .kpi .kk{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  html[lang="zh"] .kpi .kk{letter-spacing:.04em;font-size:10px}
+
+  /* education */
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .edu{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;transition:transform .2s,box-shadow .2s}
+  .edu:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .edu .y{font-family:var(--mono);font-size:10.5px;color:var(--blue)}
+  .edu h3{font-size:15px;margin:8px 0 4px}
+  .edu p{font-size:11.8px;color:var(--body);line-height:1.6}
+  .edu .hon{margin-top:10px;padding-top:10px;border-top:1px dashed #e2eaf4;font-size:11.3px;color:var(--muted);line-height:1.55}
+
+  /* toolkit */
+  .tool-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 26px;display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+  .tool-card h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+  html[lang="zh"] .tool-card h4{letter-spacing:.1em;font-size:11px}
+  .tools{display:flex;flex-wrap:wrap;gap:7px}
+  .tools span{
+    font-size:11.5px;padding:6px 11px;border-radius:9px;background:#f4f7fc;border:1px solid #e6edf6;color:#3d4f63;
+    transition:background .18s,border-color .18s,transform .18s;
+  }
+  .tools span:hover{background:#eaf1ff;border-color:#cfe0ff;transform:translateY(-1px)}
+
+  /* cta */
+  .cta{
+    margin-top:40px;position:relative;overflow:hidden;border-radius:26px;padding:44px 42px;
+    background:linear-gradient(135deg,#101d2e 0%,#1b3450 55%,#1f4a6b 100%);color:#fff;
+    box-shadow:0 24px 50px -26px rgba(16,29,46,.75);
+  }
+  .cta::after{
+    content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;
+    background:radial-gradient(circle,rgba(37,195,154,.35),transparent 65%);
+  }
+  .cta::before{
+    content:"";position:absolute;left:-60px;bottom:-120px;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle,rgba(47,107,255,.4),transparent 65%);
+  }
+  .cta .in{position:relative;z-index:1}
+  .cta h2{color:#fff;font-size:clamp(24px,2.9vw,34px);line-height:1.18;max-width:24ch}
+  .cta h2 em{font-style:normal;color:#7ff0cd}
+  .cta p{margin-top:12px;font-size:13px;color:#a9c2d8;max-width:52ch}
+  .cta-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:13px;
+    background:#fff;color:#0f1d2e;padding:12px 20px;border-radius:12px;transition:transform .18s;
+  }
+  .btn-primary:hover{transform:translateY(-1px)}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:500;font-size:13px;
+    border:1px solid rgba(255,255,255,.28);color:#e8f2fb;padding:12px 18px;border-radius:12px;
+    transition:background .18s;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 4px 4px;font-size:11px;color:var(--muted)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  }
+
+  @media (max-width:1240px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .comp-grid{grid-template-columns:repeat(2,1fr)}
+    .comp:nth-child(3){grid-column:span 2}
+    .status-pill{display:none}
+  }
+
+  @media (max-width:1060px){
+    .shell{grid-template-columns:1fr;padding:14px;gap:14px}
+    .sidewrap{position:static;height:auto}
+    aside{border-radius:22px}
+    main{padding:0}
+    nav{flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:16px}
+    nav a{background:rgba(255,255,255,.07);padding:6px 11px;border-radius:999px;font-size:11.5px}
+    nav a .n{display:none}
+    .langs-block{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .comp-grid{grid-template-columns:1fr}
+    .comp:nth-child(3){grid-column:auto}
+    .act-grid,.edu-grid,.tool-card{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr;gap:20px}
+    .about-photo{max-width:230px}
+  }
+
+  @media (max-width:640px){
+    .hero{padding:28px 22px 26px}
+    .card{padding:20px 18px}
+    .cta{padding:32px 24px}
+    .card-top{flex-direction:column;gap:10px}
+    .tool-card{padding:20px 18px;gap:20px}
+    .topbar{flex-wrap:wrap}
+    .facts{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <div class="sidewrap">
+    <aside>
+      <div class="avatar"><img src="assets/avatar.jpg" alt="CEN Qin"></div>
+      <h1 class="side-name">CEN Qin</h1>
+      <p class="side-role">
+        <span class="t-en">Strategy &amp; Digital<br>Transformation</span>
+        <span class="t-zh">战略与数字化转型</span>
+      </p>
+      <div class="status">
+        <i></i>
+        <span class="t-en">Available · Aug 2027</span>
+        <span class="t-zh">2027.08 可全职入职</span>
+      </div>
+
+      <div class="side-block">
+        <p class="side-label"><span class="t-en">Contact</span><span class="t-zh">联系方式</span></p>
+        <div class="contact-row"><span class="t-en">Email</span><span class="t-zh">邮箱</span><a href="mailto:qincen728@outlook.com">qincen728@outlook.com</a></div>
+        <div class="contact-row"><span class="t-en">HK</span><span class="t-zh">香港</span><span>+852 5495 7448</span></div>
+        <div class="contact-row"><span class="t-en">CN</span><span class="t-zh">内地</span><span>+86 135 6602 4688</span></div>
+        <div class="contact-row"><span class="t-en">Base</span><span class="t-zh">常驻</span><span class="t-en">Hong Kong</span><span class="t-zh">香港</span></div>
+      </div>
+
+      <nav>
+        <a href="#about"><span class="n">01</span><span class="t-en">About me</span><span class="t-zh">关于我</span></a>
+        <a href="#work"><span class="n">02</span><span class="t-en">Experience</span><span class="t-zh">实习经历</span></a>
+        <a href="#competitions"><span class="n">03</span><span class="t-en">Competitions</span><span class="t-zh">竞赛经历</span></a>
+        <a href="#activities"><span class="n">04</span><span class="t-en">Leadership</span><span class="t-zh">领导力与创业</span></a>
+        <a href="#education"><span class="n">05</span><span class="t-en">Education</span><span class="t-zh">教育背景</span></a>
+        <a href="#toolkit"><span class="n">06</span><span class="t-en">Toolkit</span><span class="t-zh">工具与方法</span></a>
+      </nav>
+
+      <div class="side-block langs-block">
+        <p class="side-label"><span class="t-en">Languages</span><span class="t-zh">语言</span></p>
+        <div class="langs">
+          <div class="lang-row">
+            <div class="top">
+              <span class="t-en">Mandarin</span><span class="t-zh">普通话</span>
+              <em><span class="t-en">Native</span><span class="t-zh">母语</span></em>
+            </div>
+            <div class="segs"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
+          </div>
+          <div class="lang-row">
+            <div class="top">
+              <span class="t-en">English</span><span class="t-zh">英语</span>
+              <em><span class="t-en">IELTS 7.0</span><span class="t-zh">雅思 7.0</span></em>
+            </div>
+            <div class="segs"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b></div>
+          </div>
+          <div class="lang-row">
+            <div class="top">
+              <span class="t-en">Cantonese</span><span class="t-zh">粤语</span>
+              <em><span class="t-en">Learning</span><span class="t-zh">学习中</span></em>
+            </div>
+            <div class="segs"><b class="on"></b><b class="on"></b><b></b><b></b><b></b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-foot">
+        <a class="side-btn" href="mailto:qincen728@outlook.com"><span class="t-en">Get in touch →</span><span class="t-zh">联系我 →</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+    <div class="topbar">
+      <p class="crumb">
+        <span class="t-en">Portfolio / <b>Strategy &amp; transformation</b></span>
+        <span class="t-zh">个人主页 / <b>战略与数字化转型</b></span>
+      </p>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language / 语言">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+        <span class="ghost status-pill" style="cursor:default">
+          <i class="dot-live"></i>
+          <span class="t-en">Open to roles · 2027</span>
+          <span class="t-zh">2027 年起可入职</span>
+        </span>
+        <a class="ghost" href="mailto:qincen728@outlook.com"><span class="t-en">Email me</span><span class="t-zh">邮件联系</span></a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="eyebrow">
+        <span class="t-en">MSc Marketing · HKU '27 · ex-Deloitte</span>
+        <span class="t-zh">市场营销硕士 · 港大 '27 · 前德勤咨询</span>
+      </span>
+      <h1>
+        <span class="t-en">I turn ambiguous client problems into <em>prioritised, quantified</em> roadmaps.</span>
+        <span class="t-zh">我把模糊的客户问题，拆成<em>可落地、可量化</em>的转型路线图。</span>
+      </h1>
+      <p class="lede">
+        <span class="t-en">Consulting intern across <b>AI/BPO strategy</b> and <b>FMCG sales digitalisation</b>, with a quantitative research background at <b>Kantar Worldpanel</b> and user analytics at <b>NIO</b>. I like problems that need both a framework and a spreadsheet — and I ship the prototype, not just the slide.</span>
+        <span class="t-zh">在德勤参与过 <b>AI/BPO 战略规划</b>与 <b>快消销售数字化</b>项目，也在<b>凯度消费者指数</b>做过定量研究、在<b>蔚来</b>做过用户数据分析。我喜欢既需要框架、又需要一张表的问题——并且会把原型做出来，而不只停在 PPT。</span>
+      </p>
+      <div class="chips">
+        <span class="chip"><span class="t-en">Strategy consulting</span><span class="t-zh">战略咨询</span></span>
+        <span class="chip"><span class="t-en">Digital transformation</span><span class="t-zh">数字化转型</span></span>
+        <span class="chip"><span class="t-en">AI use-case screening</span><span class="t-zh">AI 场景筛选</span></span>
+        <span class="chip"><span class="t-en">Route-to-market</span><span class="t-zh">渠道通路设计</span></span>
+        <span class="chip"><span class="t-en">Quant research</span><span class="t-zh">定量研究</span></span>
+        <span class="chip"><span class="t-en">Consumer insight</span><span class="t-zh">消费者洞察</span></span>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><div class="v">379<em>%</em></div><div class="k"><span class="t-en">Projected 3-year ROI, AI Lighthouse portfolio</span><span class="t-zh">AI 灯塔项目组合的三年期预测 ROI</span></div></div>
+      <div class="stat"><div class="v">84<em>→14</em></div><div class="k"><span class="t-en">Opportunities screened to use cases</span><span class="t-zh">初步机会筛选为高价值场景</span></div></div>
+      <div class="stat"><div class="v">110<em>k+</em></div><div class="k"><span class="t-en">Records in hybrid panel database</span><span class="t-zh">混合型消费者数据库记录</span></div></div>
+      <div class="stat"><div class="v">15<em>%</em></div><div class="k"><span class="t-en">Conversion lift from e-commerce test</span><span class="t-zh">电商试运营转化率提升</span></div></div>
+    </div>
+
+    <!-- ---------- ABOUT ---------- -->
+    <section class="sec" id="about">
+      <div class="sec-head">
+        <span class="num">01</span>
+        <h2><span class="t-en">About me</span><span class="t-zh">关于我</span></h2>
+        <span class="line"></span>
+        <span class="count"><span class="t-en">HKU '27</span><span class="t-zh">港大 '27</span></span>
+      </div>
+
+      <div class="about">
+        <div class="about-photo">
+          <img src="assets/portrait.jpg" alt="CEN Qin portrait" loading="lazy">
+        </div>
+        <div class="about-body">
+          <p class="about-p t-en">I'm a marketing master's student at <b>HKU</b> (class of 2027), with a first-class degree in International Business Economics from Nottingham Ningbo China. My work sits where strategy meets data: scoping AI and BPO opportunities for FMCG clients at <b>Deloitte</b>, building a 110,000-record consumer panel database at <b>Kantar</b>, and profiling users at <b>NIO</b>.</p>
+          <p class="about-p t-en">What I enjoy most is the messy middle — twenty interviews, three departments, one deadline — and turning it into a single prioritisation matrix a client can decide on. Outside work I've run an 800-person campus competition series, pitched a virtual-pet platform in a design competition, and run a small beauty e-commerce operation end to end.</p>
+          <p class="about-p t-zh">我是<b>香港大学</b>市场营销硕士在读（2027 届），本科毕业于宁波诺丁汉大学国际商务经济学，一等学位。我的经历都落在「战略」与「数据」的交叉处：在<b>德勤</b>为快消客户筛选 AI 与 BPO 机会，在<b>凯度</b>搭建过 11 万条记录的消费者面板数据库，也在<b>蔚来</b>做过用户画像。</p>
+          <p class="about-p t-zh">我最喜欢的是「乱糟糟的中间地带」——二十场访谈、三个部门、一个死线——然后把它收敛成一张客户能拍板的优先级矩阵。工作之外，我组织过 800 人规模的校园赛事，在创业设计赛里做过虚拟宠物平台方案，也自己把一个美妆小电商从选品、定价做到客服和物流。</p>
+
+          <div class="facts">
+            <div class="fact">
+              <p class="fk"><span class="t-en">Based in</span><span class="t-zh">常驻</span></p>
+              <p class="fv"><span class="t-en">Hong Kong</span><span class="t-zh">香港</span></p>
+            </div>
+            <div class="fact">
+              <p class="fk"><span class="t-en">Languages</span><span class="t-zh">语言</span></p>
+              <p class="fv"><span class="t-en">Mandarin · English · Cantonese</span><span class="t-zh">普通话 · 英语 · 粤语</span></p>
+            </div>
+            <div class="fact">
+              <p class="fk"><span class="t-en">Available</span><span class="t-zh">可入职</span></p>
+              <p class="fv"><span class="t-en">Aug 2027 · NOL obtained</span><span class="t-zh">2027 年 8 月 · NOL 已获</span></p>
+            </div>
+            <div class="fact">
+              <p class="fk"><span class="t-en">Focus</span><span class="t-zh">方向</span></p>
+              <p class="fv"><span class="t-en">Strategy consulting &amp; transformation</span><span class="t-zh">战略咨询 · 数字化转型</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- EXPERIENCE ---------- -->
+    <section class="sec" id="work">
+      <div class="sec-head">
+        <span class="num">02</span>
+        <h2><span class="t-en">Experience</span><span class="t-zh">实习经历</span></h2>
+        <span class="line"></span>
+        <span class="count">2024 — 2026</span>
+      </div>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="org">
+            <div class="logo"><img src="assets/logos/deloitte.svg" alt="Deloitte"></div>
+            <div>
+              <h3>Deloitte Consulting</h3>
+              <p class="sub"><span class="t-en">Customer Strategy &amp; Design · Technology &amp; Transformation</span><span class="t-zh">客户战略与设计 · 技术与转型</span></p>
+            </div>
+          </div>
+          <span class="when">2026</span>
+        </div>
+        <div class="pills">
+          <span class="pill t-en">AI capability framework</span><span class="pill t-zh">AI 能力框架</span>
+          <span class="pill t-en">ROI modelling</span><span class="pill t-zh">ROI 建模</span>
+          <span class="pill t-en">Operating model</span><span class="pill t-zh">运营模式</span>
+          <span class="pill">eRTM</span>
+          <span class="pill">Figma</span>
+        </div>
+
+        <div class="proj">
+          <p class="p-name">
+            <span class="t-en">AI &amp; BPO Strategic Planning — MUJI</span><span class="t-zh">AI 与 BPO 战略规划 —— MUJI</span>
+            <span>06–08 / 2026</span>
+          </p>
+          <ul class="bullets">
+            <li class="t-en">Built a top-down <b>L1–L3 AI capability framework</b> across 10 departments; 18 interviews plus a 5-dimension scoring model screened <b>84 opportunities into 14</b> high-value AI/BPO use cases.</li>
+            <li class="t-zh">搭建自上而下的 <b>L1–L3 AI 能力框架</b>，覆盖 10 个部门；结合 18 场访谈与五维评分模型，把 <b>84 个初步机会筛选为 14 个</b>高价值 AI/BPO 场景。</li>
+            <li class="t-en">Led ROI modelling and roadmap planning for 5 AI Lighthouse projects across 8 operating-model scenarios, landing a <b>projected 379% three-year ROI</b> in C-suite language.</li>
+            <li class="t-zh">主导 5 个 AI 灯塔项目的 ROI 测算与路线图规划，覆盖 8 个运营模式场景，用 C-level 的语言讲出 <b>379% 的三年期预测 ROI</b>。</li>
+            <li class="t-en">Benchmarked Finance/HR efficiency and AI logistics inspection against internal workload data to evidence prioritisation.</li>
+            <li class="t-zh">对标财务/人力效率与 AI 物流质检的外部基准，与内部工作量数据交叉验证，为优先级提供量化依据。</li>
+          </ul>
+        </div>
+
+        <div class="proj">
+          <p class="p-name">
+            <span class="t-en">CJ Foods China Sales Digitalisation — eRTM</span><span class="t-zh">CJ Foods 中国销售数字化 —— eRTM</span>
+            <span>01–03 / 2026</span>
+          </p>
+          <ul class="bullets">
+            <li class="t-en">Ran <b>20+ stakeholder interviews</b> across distributors, sales teams and retailers to map 58 pain points; built the urgency × feasibility matrix behind the transformation blueprint.</li>
+            <li class="t-zh">完成 <b>20+ 场</b>经销商、销售团队与零售商访谈，梳理出 58 个业务痛点；搭建「紧迫度 × 可行性」矩阵，支撑转型蓝图。</li>
+            <li class="t-en">Authored 4 research reports on SFA vendor selection, AI-enabled RTM and TPM — <b>13 recommendations adopted</b> into the client's SFA blueprint.</li>
+            <li class="t-zh">撰写 4 份研究报告（SFA 选型、AI 赋能 RTM、TPM），其中 <b>13 条建议被采纳</b>进客户的 SFA 蓝图。</li>
+            <li class="t-en">Prototyped 6 SFA modules in Figma over 3 rounds, validated with 26 stakeholders including the CEO.</li>
+            <li class="t-zh">在 Figma 中完成 3 轮、6 个核心模块的 SFA 原型迭代，并与包括 CEO 在内的 26 位相关方验证。</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="org">
+            <div class="logo"><img src="assets/logos/kantar.svg" alt="Kantar"></div>
+            <div>
+              <h3>Kantar Worldpanel</h3>
+              <p class="sub"><span class="t-en">CTR Market Research · FMCG Quantitative Research</span><span class="t-zh">央视市场研究 · 快消定量研究</span></p>
+            </div>
+          </div>
+          <span class="when">Jun — Jul 2025</span>
+        </div>
+        <div class="pills">
+          <span class="pill t-en">Survey design</span><span class="pill t-zh">问卷设计</span>
+          <span class="pill t-en">HHP+ database</span><span class="pill t-zh">HHP+ 数据库</span>
+          <span class="pill">Gain &amp; Loss</span>
+          <span class="pill t-en">Channel study</span><span class="pill t-zh">渠道研究</span>
+        </div>
+        <ul class="bullets">
+          <li class="t-en">Designed 5 consumer surveys for <b>Coca-Cola, Mondelēz, a2 Milk and Zespri</b>, aligned to Kantar's syndicated datasets.</li>
+          <li class="t-zh">为<b>可口可乐、亿滋、a2 与佳沛</b>设计 5 份定制消费者问卷，并与凯度的连续研究数据对齐。</li>
+          <li class="t-en">Built a hybrid consumer–product database (<b>HHP+, 110,000+ records</b>) by matching, cleaning and integrating panel purchases with survey responses.</li>
+          <li class="t-zh">手工匹配、清洗并整合面板购买数据与问卷结果，搭建 <b>11 万+ 条记录</b>的混合型消费者—产品数据库（HHP+）。</li>
+          <li class="t-en">Delivered 10+ cross-category projects across 5 channels and 44 distributors, producing a 30-page quarterly insight report and a 10-page strategic channel study.</li>
+          <li class="t-zh">交付 10+ 个跨品类项目，覆盖 5 大渠道与 44 家经销商，产出 30 页季度洞察报告与 10 页渠道战略研究。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="org">
+            <div class="logo"><img src="assets/logos/nio.svg" alt="NIO"></div>
+            <div>
+              <h3>NIO Inc.</h3>
+              <p class="sub"><span class="t-en">User Relations · Data Analysis &amp; Operations</span><span class="t-zh">用户关系部 · 数据分析与运营</span></p>
+            </div>
+          </div>
+          <span class="when">May — Aug 2024</span>
+        </div>
+        <div class="pills">
+          <span class="pill">BI</span>
+          <span class="pill">Tableau</span>
+          <span class="pill t-en">User profiling</span><span class="pill t-zh">用户画像</span>
+          <span class="pill t-en">Engagement strategy</span><span class="pill t-zh">用户运营策略</span>
+        </div>
+        <ul class="bullets">
+          <li class="t-en">Analysed user data to support engagement plans, contributing to an <b>8% increase in daily active users</b> and a near-10% conversion uplift.</li>
+          <li class="t-zh">分析用户数据以支持用户运营方案，推动<b>日活提升 8%</b>、转化率提升近 10%。</li>
+          <li class="t-en">Built user profiles from BI extracts and shipped Tableau dashboards — funnels, heat maps, cohorts — for marketing decisions.</li>
+          <li class="t-zh">基于 BI 数据构建用户画像，并用 Tableau 输出漏斗、热力图等看板，支持营销决策。</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ---------- COMPETITIONS ---------- -->
+    <section class="sec" id="competitions">
+      <div class="sec-head">
+        <span class="num">03</span>
+        <h2><span class="t-en">Competitions</span><span class="t-zh">竞赛经历</span></h2>
+        <span class="line"></span>
+        <span class="count">2022 — 2024</span>
+      </div>
+
+      <div class="comp-grid">
+        <article class="comp">
+          <span class="award gold"><span class="t-en">4th · East China</span><span class="t-zh">华东赛区第四</span></span>
+          <h3>IMA 2023 <span class="t-en">Student Case Competition</span><span class="t-zh">学生案例大赛</span></h3>
+          <p class="meta">
+            <span class="t-en">Institute of Management Accountants · Team Leader · 09/2023–02/2024</span>
+            <span class="t-zh">美国管理会计师协会（IMA）· 队长 · 2023.09–2024.02</span>
+          </p>
+          <ul class="bullets">
+            <li class="t-en">Ranked 4th in campus selection and qualified for the <b>East China Regional Round</b>.</li>
+            <li class="t-zh">校内选拔第 4 名，晋级<b>华东赛区决赛</b>。</li>
+            <li class="t-en">Built an expansion investment case for a biopharma company using SWOT, PEST, ROI, NPV and cash-flow analysis.</li>
+            <li class="t-zh">用 SWOT、PEST、ROI、NPV 与现金流分析，为一家生物医药公司搭建扩张投资决策方案。</li>
+            <li class="t-en">Developed a dynamic ROI forecast model with sensitivity analysis, plus supply-chain and flexible production strategies.</li>
+            <li class="t-zh">搭建动态 ROI 预测模型并做敏感性分析，同时提出供应链优化与柔性生产策略。</li>
+          </ul>
+        </article>
+
+        <article class="comp">
+          <span class="award mint"><span class="t-en">Second Prize</span><span class="t-zh">二等奖</span></span>
+          <h3><span class="t-en">UNNC × Hemudu Creative Design</span><span class="t-zh">宁诺 × 河姆渡创意设计大赛</span></h3>
+          <p class="meta">
+            <span class="t-en">Solo competitor · 02/2023–05/2023</span>
+            <span class="t-zh">个人参赛 · 2023.02–2023.05</span>
+          </p>
+          <ul class="bullets">
+            <li class="t-en">Designed a <b>3D holographic coaster prototype</b> in SolidWorks and Photoshop.</li>
+            <li class="t-zh">用 SolidWorks 与 Photoshop 设计并制作<b> 3D 全息杯垫</b>原型。</li>
+            <li class="t-en">Created youth-oriented tech tea-set brand <b>“He”</b> with an integrated product and channel marketing strategy.</li>
+            <li class="t-zh">打造面向年轻人的科技茶具品牌<b>「He」</b>，并制定产品与渠道一体化营销策略。</li>
+          </ul>
+        </article>
+
+        <article class="comp">
+          <span class="award mint"><span class="t-en">2nd Prize</span><span class="t-zh">二等奖</span></span>
+          <h3><span class="t-en">TAILyourLife Business &amp; Design</span><span class="t-zh">TAILyourLife 商业与工业设计大赛</span></h3>
+          <p class="meta">
+            <span class="t-en">Business project &amp; industrial design · Team Leader · 02/2022–07/2022</span>
+            <span class="t-zh">商业项目与工业设计 · 队长 · 2022.02–2022.07</span>
+          </p>
+          <ul class="bullets">
+            <li class="t-en">Designed a <b>virtual pet platform</b> linking online interaction with offline commercialisation to lower pet ownership barriers.</li>
+            <li class="t-zh">设计<b>虚拟宠物平台</b>，把线上互动与线下商业化打通，降低养宠门槛。</li>
+            <li class="t-en">Formulated a multi-channel revenue model: membership, merchant partnerships, advertising and proprietary products.</li>
+            <li class="t-zh">设计多渠道收入模型：会员、商户合作、广告与自有产品。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- LEADERSHIP ---------- -->
+    <section class="sec" id="activities">
+      <div class="sec-head">
+        <span class="num">04</span>
+        <h2><span class="t-en">Leadership &amp; ventures</span><span class="t-zh">领导力与创业</span></h2>
+        <span class="line"></span>
+        <span class="count">2022 — 2025</span>
+      </div>
+
+      <div class="act-grid">
+        <article class="card" style="display:flex;flex-direction:column">
+          <div class="card-top">
+            <div class="org">
+              <div class="logo letter">A</div>
+              <div>
+                <h3>ACCA East China Club</h3>
+                <p class="sub"><span class="t-en">UNNC Business School · President</span><span class="t-zh">宁波诺丁汉大学商学院 · 主席</span></p>
+              </div>
+            </div>
+            <span class="when">09/2022–04/2024</span>
+          </div>
+          <ul class="bullets" style="margin-top:14px">
+            <li class="t-en">Led the club end-to-end, progressing <b>Member → Minister → President</b>.</li>
+            <li class="t-zh">从干事到部长再到主席，全程负责俱乐部运营。</li>
+            <li class="t-en">Organised the first <b>East China Joint Business Competition</b> with NYU Shanghai, XJTLU and Duke Kunshan (200+ participants) and the UNNC Internship Oscar Awards (800+).</li>
+            <li class="t-zh">联合上海纽约大学、西交利物浦与昆山杜克，发起首届<b>华东联合商业大赛</b>（200+ 人参与）；并连续两年举办 UNNC 实习奥斯卡（800+ 人参与）。</li>
+            <li class="t-en">Secured sponsorship through market research and partnership agreements; hosted recruitment sessions with <b>Unilever, Mondelēz, Bloomberg, KPMG and PwC</b>.</li>
+            <li class="t-zh">通过市场调研与合作协议拉取赞助；联合<b>联合利华、亿滋、彭博、毕马威与普华永道</b>举办校园招聘宣讲。</li>
+            <li class="t-en">Grew the official WeChat account to <b>5,000 followers</b> with 8+ career-insight posts.</li>
+            <li class="t-zh">把官方公众号做到 <b>5,000 粉丝</b>，产出 8+ 篇职业洞察文章。</li>
+          </ul>
+          <div class="kpis">
+            <div class="kpi"><div class="kv">800+</div><div class="kk"><span class="t-en">Event participants</span><span class="t-zh">活动参与</span></div></div>
+            <div class="kpi"><div class="kv">5,000</div><div class="kk"><span class="t-en">Followers</span><span class="t-zh">粉丝</span></div></div>
+            <div class="kpi"><div class="kv">10k+</div><div class="kk"><span class="t-en">Post views</span><span class="t-zh">阅读量</span></div></div>
+          </div>
+        </article>
+
+        <article class="card" style="display:flex;flex-direction:column">
+          <div class="card-top">
+            <div class="org">
+              <div class="logo"><img src="assets/logos/loreal.svg" alt="L'Oréal"></div>
+              <div>
+                <h3><span class="t-en">Entrepreneurial E-commerce</span><span class="t-zh">美妆电商创业</span></h3>
+                <p class="sub"><span class="t-en">Self-initiated venture · Beauty &amp; personal care</span><span class="t-zh">自主创业 · 美妆个护</span></p>
+              </div>
+            </div>
+            <span class="when">01/2025–02/2025</span>
+          </div>
+          <ul class="bullets" style="margin-top:14px">
+            <li class="t-en">Researched demand and sourced beauty products from <b>JD warehouse</b> with competitive pricing.</li>
+            <li class="t-zh">调研需求并从<b>京东仓</b>选品，制定有竞争力的定价策略。</li>
+            <li class="t-en">Drove sales through social media and content optimisation — <b>60+ orders in one month</b>.</li>
+            <li class="t-zh">通过社媒运营与内容优化带动销售，<b>一个月内成交 60+ 单</b>。</li>
+            <li class="t-en">Turned customer feedback into pricing and promotion changes, lifting conversion by <b>15%</b>.</li>
+            <li class="t-zh">根据客户反馈调整定价与促销，转化率提升 <b>15%</b>。</li>
+            <li class="t-en">Owned the full funnel: product listing, customer service and logistics coordination.</li>
+            <li class="t-zh">负责从商品上架、客服到物流协调的全流程。</li>
+          </ul>
+          <div class="kpis">
+            <div class="kpi"><div class="kv">60+</div><div class="kk"><span class="t-en">Orders / month</span><span class="t-zh">月订单</span></div></div>
+            <div class="kpi"><div class="kv">+15%</div><div class="kk"><span class="t-en">Conversion</span><span class="t-zh">转化率</span></div></div>
+            <div class="kpi"><div class="kv">E2E</div><div class="kk"><span class="t-en">Owned operations</span><span class="t-zh">全流程负责</span></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- EDUCATION ---------- -->
+    <section class="sec" id="education">
+      <div class="sec-head">
+        <span class="num">05</span>
+        <h2><span class="t-en">Education</span><span class="t-zh">教育背景</span></h2>
+        <span class="line"></span>
+        <span class="count"><span class="t-en">First Class</span><span class="t-zh">一等学位</span></span>
+      </div>
+      <div class="edu-grid">
+        <div class="edu">
+          <p class="y">2026 — 2027</p>
+          <h3><span class="t-en">The University of Hong Kong</span><span class="t-zh">香港大学</span></h3>
+          <p>
+            <span class="t-en">MSc Marketing — Marketing Strategy Simulation, AI &amp; Algorithms in Online Markets, Pricing Strategies and Tactics.</span>
+            <span class="t-zh">市场营销硕士 —— 营销战略模拟、AI 与线上市场算法、定价策略与战术。</span>
+          </p>
+        </div>
+        <div class="edu">
+          <p class="y">2022 — 2026</p>
+          <h3><span class="t-en">University of Nottingham Ningbo China</span><span class="t-zh">宁波诺丁汉大学</span></h3>
+          <p>
+            <span class="t-en">BSc (Hons) International Business Economics · GPA 3.74/4.0, First Class</span>
+            <span class="t-zh">国际商务经济学 一等荣誉学士 · GPA 3.74/4.0</span>
+          </p>
+          <p class="hon">
+            <span class="t-en">President's Scholarship (Top 5%, 2025–26)<br>Zhejiang Provincial Government Scholarship (2024–25)</span>
+            <span class="t-zh">校长奖学金（前 5%，2025–26）<br>浙江省政府奖学金（2024–25）</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- TOOLKIT ---------- -->
+    <section class="sec" id="toolkit">
+      <div class="sec-head">
+        <span class="num">06</span>
+        <h2><span class="t-en">Toolkit</span><span class="t-zh">工具与方法</span></h2>
+        <span class="line"></span>
+      </div>
+      <div class="tool-card">
+        <div>
+          <h4><span class="t-en">Analytics &amp; design</span><span class="t-zh">分析与设计</span></h4>
+          <div class="tools">
+            <span>SQL</span><span>Tableau</span><span>STATA</span><span>MATLAB</span>
+            <span>ThinkCell</span><span>PowerView</span><span>Bloomberg</span><span>Wind</span>
+            <span>Figma</span><span>SolidWorks</span><span>Photoshop</span><span>Lark</span><span>MS Office</span>
+          </div>
+        </div>
+        <div>
+          <h4><span class="t-en">Ways of working</span><span class="t-zh">工作方法</span></h4>
+          <div class="tools">
+            <span class="t-en">Stakeholder interviews</span><span class="t-zh">利益相关方访谈</span>
+            <span class="t-en">Prioritisation frameworks</span><span class="t-zh">优先级框架</span>
+            <span class="t-en">ROI &amp; business casing</span><span class="t-zh">ROI 与商业论证</span>
+            <span class="t-en">Survey design</span><span class="t-zh">问卷设计</span>
+            <span class="t-en">Prototyping</span><span class="t-zh">原型设计</span>
+            <span class="t-en">Workshop facilitation</span><span class="t-zh">工作坊主持</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CTA ---------- -->
+    <section class="cta" id="contact">
+      <div class="in">
+        <h2>
+          <span class="t-en">Looking for someone who can <em>frame the problem</em>, not just fill the slide?</span>
+          <span class="t-zh">想找一个能把问题<em>讲清楚</em>，而不只是把 PPT 填满的人？</span>
+        </h2>
+        <p>
+          <span class="t-en">Based in Hong Kong. Available for full-time roles from August 2027 — No-Objection Letter already in hand. Happy to talk strategy, transformation, or the best way to clean a messy dataset.</span>
+          <span class="t-zh">我在香港，2027 年 8 月起可全职入职，NOL 已拿到手。欢迎聊聊战略、转型，或者怎么收拾一份乱得离谱的数据集。</span>
+        </p>
+        <div class="cta-actions">
+          <a class="btn-primary" href="mailto:qincen728@outlook.com">qincen728@outlook.com →</a>
+          <a class="btn-ghost" href="tel:+85254957448">+852 5495 7448</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 CEN Qin · <span class="t-en">Hong Kong</span><span class="t-zh">香港</span></span>
+      <span><span class="t-en">Strategy consulting · Digital transformation · FMCG</span><span class="t-zh">战略咨询 · 数字化转型 · 快消</span></span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll('[data-lang-btn]');
+  var titles = {
+    en: 'CEN Qin — Strategy & Digital Transformation',
+    zh: 'CEN Qin ｜ 战略与数字化转型'
+  };
+
+  function setLang(lang) {
+    if (lang !== 'zh') lang = 'en';
+    root.setAttribute('lang', lang);
+    document.title = titles[lang];
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === lang ? 'true' : 'false');
+    });
+    try { localStorage.setItem('cq-lang', lang); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      setLang(b.getAttribute('data-lang-btn'));
+    });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('cq-lang'); } catch (e) {}
+  var fromUrl = new URLSearchParams(location.search).get('lang');
+  setLang(fromUrl || saved || 'en');
+})();
+</script>
+
+</body>
+</html>
